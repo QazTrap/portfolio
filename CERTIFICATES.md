@@ -1,12 +1,21 @@
-# Certificates & Achievements
+# Learning and certificates
 
-## HackAlem AI — Certificate of Participation
+[Portfolio](README.md) · [Project notes](PORTFOLIO_README.md)
 
-- **Achievement:** Participant in HackAlem AI, an AI hackathon.
-- **Certificate issued:** 22 October 2026
-- **Recognition:** The event certificate references the Guinness World Records title *Most Participants in an Agentic AI Hackathon*.
-- **Certificate type:** Participation (not a winner or individual Guinness World Records record).
+## Entrepreneurship Foundations
 
-This certificate documents participation in the event. It does not imply an award placement or that the participant personally holds the Guinness World Records title.
+**Arizona State University · Completed in 2026**
 
-[View or download the HackAlem AI Certificate (PDF)](HackAlem-AI-Certificate.pdf)
+I completed the Entrepreneurship Foundations learning experience and received a course completion badge. The course covered identifying opportunities, testing assumptions, gathering feedback and refining a product idea.
+
+![Personal portfolio card for Entrepreneurship Foundations at Arizona State University, 2026](assets/asu-entrepreneurship-foundations-2026.png)
+
+*I made this portfolio card to illustrate the course completion badge.*
+
+## HackAlem AI
+
+**Participant · 22 October 2026**
+
+I participated in HackAlem AI, an agentic AI hackathon. The certificate documents my participation. The Guinness World Records reference concerns the event as a whole.
+
+[View the participation certificate (PDF)](assets/HackAlem-AI-Certificate.pdf) · [Read about MoneyGraph](PORTFOLIO_README.md#qazledger-moneygraph)

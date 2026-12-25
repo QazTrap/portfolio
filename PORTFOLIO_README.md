@@ -1,223 +1,87 @@
-# QazTrap — Portfolio
+# QazTrap · Project notes
 
-I build practical AI, fintech, and Telegram products — from idea to working prototype.
+[Portfolio home](README.md) · [Certificates](CERTIFICATES.md) · [Contact](https://t.me/asiqpai)
 
-This portfolio highlights three projects I am actively developing: **QazLedger AI**, **QazLedger MoneyGraph**, and the **Asiqpai Telegram Mini App**.
+I build accounting tools in Kazakhstan and experiment with graph analysis, music software and web applications. These are some of the decisions behind the projects.
 
----
+## STOLDOM
+
+**Accounting workspace for Kazakhstan · JavaScript, Node.js, Express, 1C**
+
+[Website](https://stoldom.site/) · [Repository](https://github.com/QazTrap/stolichny-dom-)
+
+### Reviewing a bank statement
+
+Banks export statements in different layouts. A file can contain several worksheets, and the date in the heading can refer to when the bank generated the report. The accountant needs the date of each transaction.
+
+STOLDOM lets me check the column mapping before I work through the rows. I can then filter receipts and payments, inspect the original bank description alongside the counterparty and cash flow category, and see which entries still need attention. I can export a review spreadsheet or prepare data for 1C.
+
+### Reusing company details
+
+The company directory supplies the details for invoices and agreements. I choose the customer and the service provider separately. When I switch from a service agreement to a termination agreement, the original contract number and date carry over. The signing date and termination date stay separate.
+
+The document editor supports Word export and A4 printing. For electronic invoice reconciliation, the website opens a companion service on the accountant’s computer.
+
+### Other tools I use alongside STOLDOM
+
+- **Saldo** is a Chrome extension for identifying companies in local account statements. It associates a company ID with a name, signatory and bank accounts. I can choose the account to print and transfer the directory between computers using a local backup.
+- **DSB Pro Payroll** is an external 1C processing tool for reviewing monthly payroll. It compares tax, pension, social insurance and net pay amounts so I can investigate discrepancies by employee.
 
 ## QazLedger AI
 
-**AI-assisted accounting workflow for Kazakhstan businesses**
+**Accounting prototype · 1C Accounting for Kazakhstan, Node.js, Express, OpenAI API**
 
-QazLedger AI is designed to reduce repetitive accounting work around bank statements and 1C.
+[Accounting workflow](https://github.com/QazTrap/qazledger-ai-moneygraph#accounting-workflow)
 
-### What it does
+An outgoing bank transfer can be a payment to a supplier or a move between the company’s own accounts. Posting both the same way would distort the books.
 
-- analyzes structured banking transactions;
-- suggests an accounting classification;
-- explains the proposed decision;
-- supports human review before document creation;
-- prepares **unposted** draft documents in 1C;
-- helps prevent duplicate document creation;
-- supports internal transfers between company bank accounts.
-
-### Approach
-
-```text
-Bank Statement
-→ Analysis
-→ Suggested Classification
-→ Human Review
-→ Selected Transactions
-→ Unposted 1C Draft
-```
-
-The accountant remains responsible for the final verification and posting.
-
-### Technologies
-
-- 1C: Accounting for Kazakhstan
-- Node.js / Express
-- JavaScript
-- OpenAI API
-- structured banking data
-
----
+The prototype suggests a classification and explains the choice. The accountant reviews the suggestion and selects the transactions to send to 1C. The integration checks for duplicates and creates **unposted drafts**. The accountant verifies and posts them in 1C.
 
 ## QazLedger MoneyGraph
 
-**Explainable AML transaction-network analysis**
+**Transaction network analysis · Python, pandas, NetworkX, Parquet**
 
-MoneyGraph is an AML-oriented module developed around the HackAlem AI transaction-network challenge.
+[Repository](https://github.com/QazTrap/qazledger-ai-moneygraph) · [Run instructions and results](https://github.com/QazTrap/qazledger-ai-moneygraph/blob/main/PIPELINE_README.md)
 
-It turns transaction data into an explainable graph that helps an analyst understand how funds move through a network and which nodes may deserve earlier review.
+For the HackAlem AI challenge, I built a tool to help an anti-money laundering analyst decide where to start reviewing a network of transfers.
 
-### What it does
+The pipeline builds a directed graph, measures incoming and outgoing flows, computes PageRank and betweenness centrality, and detects communities with Louvain. It assigns each node one of six roles.
 
-- builds a directed transaction graph;
-- analyzes incoming and outgoing flows;
-- calculates PageRank and betweenness centrality;
-- assigns one of six functional node roles;
-- calculates `role_score` and `priority_score`;
-- performs Louvain community detection;
-- generates explainable evidence for each node;
-- creates ranked Top-20 results;
-- provides an interactive GID Viewer.
+| Role | Pattern to inspect |
+| --- | --- |
+| Consolidator | Funds arriving from multiple sources |
+| Distributor | Funds moving out to multiple recipients |
+| Transit | Funds passing through the node |
+| Terminal | A point where the observed flow ends |
+| Coordinator | A node connecting parts of the network |
+| Peripheral | Limited involvement in the observed network |
 
-### Functional roles
+The viewer lets an analyst search by graph ID, inspect adjacent transfers and read the evidence behind a role. The role score describes the assigned role. The priority score ranks nodes for review and does not estimate the probability of fraud.
 
-- `consolidator`
-- `distributor`
-- `transit`
-- `terminal`
-- `coordinator`
-- `peripheral`
+The [documented local run](https://github.com/QazTrap/qazledger-ai-moneygraph/blob/main/PIPELINE_README.md) produced 2,248 node records, 91 communities and 20 priority results in about four seconds. The viewer loaded 3,119 edges. Runtime depends on the dataset and hardware. The challenge data is excluded from the repository.
 
-### Verified local run
+## Asiqpai
 
-```text
-Nodes: 2,248
-Edges: 3,119
-Clusters: 91
-Top ranked nodes: 20
-Pipeline runtime: ~4 seconds
-```
+**Music and creator tools · Telegram Mini App, JavaScript, TON**
 
-### Workflow
+[Open the music app](https://app.asiqpai.site/) · [Telegram bot](https://t.me/asiqpai_bot) · [Source](https://github.com/QazTrap/asiqpai)
 
-```text
-Parquet Data
-→ Directed Graph
-→ Graph Metrics
-→ Roles + Clusters
-→ Priority Score
-→ CSV Outputs
-→ Interactive GID Viewer
-→ AML Analyst Review
-```
+As a music producer, I wanted listeners to be able to browse tracks and instrumentals inside Telegram. The app combines a music library and player with a submission flow for artists. It also supports a TON wallet connection.
 
-The system is designed to support analyst review — not to declare a person or account guilty of wrongdoing.
+The vocal studio beta breaks the recording process into four steps. Choose a beat, add a voice recording, adjust processing and listen to the result.
 
-### Repository
+## Асықпай
 
-https://github.com/QazTrap/qazledger-ai-moneygraph
+**Silver coin catalogue and auctions · Kazakhstan**
 
----
+[Open the collector site](https://asiqpai.site/) · [Source](https://github.com/QazTrap/asiqpai-site)
 
-## Asiqpai Telegram Mini App
+Collectors can browse silver coins, inspect individual issues and prepare auction listings. A calculator uses the alloy weight and fineness to estimate the value of the silver in a coin. Collectors can compare that figure with a seller’s asking price.
 
-**A consumer-facing product built inside Telegram**
+## ASIQ LIVE
 
-The Asiqpai Mini App is a separate product project focused on building an interactive user experience directly inside Telegram.
+**Private web chat**
 
-### Product direction
+I use this project to test small-group interactions across desktop and mobile browsers. It brings message replies, reactions, media sharing and online presence into a shared chat. A multiplayer card table includes its own chat so players can talk during a game.
 
-- Telegram-native interface;
-- music and creator-oriented experience;
-- interactive mechanics;
-- digital purchases using Telegram platform tools;
-- community features;
-- product experimentation inside a real user-facing environment.
-
-### Why it matters in this portfolio
-
-QazLedger demonstrates work on **financial workflows and AI analysis**.
-
-MoneyGraph demonstrates **graph analytics, explainability, and AML-oriented tooling**.
-
-Asiqpai demonstrates **consumer product design and Telegram Mini App development**.
-
-Together they show experience across backend logic, data analysis, interfaces, integrations, and rapid prototyping.
-
-### Links
-
-Website: https://asiqpai.site/
-
-Telegram: https://t.me/asiqpai_bot
-
----
-
-## How I Work
-
-My current approach is simple:
-
-```text
-Understand the problem
-→ Build a small working version
-→ Test it
-→ Find what is missing
-→ Improve it
-→ Repeat
-```
-
-I use AI as a development and analysis tool, while keeping human review and real-user feedback central to important decisions.
-
----
-
-## Current Focus
-
-I am currently interested in:
-
-- applied AI;
-- fintech;
-- accounting automation;
-- AML and transaction-network analysis;
-- Telegram Mini Apps;
-- rapid prototyping;
-- human-in-the-loop AI systems.
-
----
-
-## Projects
-
-| Project | Area | Status |
-|---|---|---|
-| QazLedger AI | AI + Accounting + 1C | Working prototype |
-| QazLedger MoneyGraph | AML + Graph Analytics | Working prototype |
-| Asiqpai Mini App | Telegram Product | Active project |
-
----
-
-## Learning & Achievements
-
-### Entrepreneurship Foundations — Arizona State University
-
-**Completed · 2026 cohort**
-
-Completed the Entrepreneurship Foundations learning experience and received a course completion badge from Arizona State University.
-
-Skills developed:
-
-- recognizing opportunities and connecting innovation to meaningful goals;
-- critical thinking, creativity, adaptability, collaboration, and initiative;
-- defining problems, testing assumptions, gathering feedback, and refining ideas;
-- working with teams, ecosystem resources, and AI tools to move ideas forward.
-
-![Personal portfolio card: Entrepreneurship Foundations, Arizona State University, 2026](assets/asu-entrepreneurship-foundations-2026.png)
-
-*Personal portfolio card based on the course completion badge.*
-
-
-HackAlem AI — Certificate of Participation
-
-Participant · October 2026
-
-Participated in HackAlem AI, an agentic AI hackathon focused on practical AI development and problem-solving.
-
-The event certificate references the Guinness World Records title Most Participants in an Agentic AI Hackathon. This is a certificate of participation, not a winning award or an individual Guinness World Records title.
-
-
-
-View HackAlem AI Certificate (PDF)
-
-Certificate of participation; not a winner award or an individual Guinness World Records title.
-
-
----
-
-## Contact
-
-GitHub: https://github.com/QazTrap
-
-Telegram: https://t.me/asiqpai
+[Back to the portfolio](README.md)
